@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytla"
+version = "1.0.0"
+description = "Translate @tla-tagged Python functions into TLA+ specifications and check them with TLC"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+pytla = "pytla.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pytla*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
